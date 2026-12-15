@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorting Visualizer - DACSN</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Phần đầu trang -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">S</div>
+            <span> SORT <strong>LAB</strong></span>
+        </div>
+
+        <div class="header-label">
+            ĐỒ ÁN CƠ SỞ NGÀNH
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Tiêu đề -->
+        <section class="hero">
+            <span class="tag">DATA STRUCTURES & ALGORITHMS</span>
+            <h1>Mô phỏng thuật toán sắp xếp tăng dần</h1>
+            <p>
+                Khám phá cách các thuật toán hoạt động thông qua
+                hình ảnh trực quan và sinh động.
+            </p>
+        </section>
+
+        <!-- Khu vực nhập dữ liệu -->
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>Dữ liệu đầu vào</h2>
+                    <p>Nhập dãy số hoặc tạo dữ liệu ngẫu nhiên</p>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <input
+                    type="text"
+                    id="arrayInput"
+                    value="45, 12, 78, 23, 56, 9, 34, 67, 18, 89"
+                    placeholder="Ví dụ: 45, 12, 78, 23, 56"
+                >
+
+                <button id="applyArrayBtn" class="btn btn-primary">
+                    Áp dụng
+                </button>
+
+                <button id="generateBtn" class="btn btn-secondary">
+                    Tạo ngẫu nhiên
+                </button>
+            </div>
+
+            <p class="input-note">
+                Các số được phân cách bằng dấu phẩy hoặc khoảng trắng.
+            </p>
+        </section>
+
+        <!-- Khu vực lựa chọn thuật toán -->
+        <section class="panel settings-panel">
+            <div class="setting-item">
+                <label for="algorithmSelect">Thuật toán sắp xếp</label>
+                <select id="algorithmSelect">
+                    <option value="bubble">Bubble Sort</option>
+                    <option value="selection">Selection Sort</option>
+                    <option value="insertion">Insertion Sort</option>
+                    <option value="quick">Quick Sort</option>
+                    <option value="merge">Merge Sort</option>
+                </select>
+            </div>
+
+            <div class="setting-item">
+                <label for="speedRange">Tốc độ mô phỏng</label>
+                <div class="speed-control">
+                    <span>Chậm</span>
+                    <input
+                        type="range"
+                        id="speedRange"
+                        min="1"
+                        max="100"
+                        value="50"
+                    >
+                    <span>Nhanh</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Khu vực mô phỏng -->
+        <section class="panel visualization-panel">
+
+            <div class="visualization-heading">
+                <div>
+                    <h2>Quá trình mô phỏng sắp xếp tăng dần</h2>
+                    <p id="appStatus">Sẵn sàng bắt đầu sắp xếp</p>
+                </div>
+
+                <span class="status-badge" id="statusBadge">
+                    READY
+                </span>
+            </div>
+
+            <!-- Chú thích màu sắc -->
+            <div class="legend">
+                <div>
+                    <span class="legend-color default-color"></span>
+                    Chưa xử lý
+                </div>
+
+                <div>
+                    <span class="legend-color compare-color"></span>
+                    Đang so sánh
+                </div>
+
+                <div>
+                    <span class="legend-color swap-color"></span>
+                    Đang di chuyển
+                </div>
+
+                <div>
+                    <span class="legend-color sorted-color"></span>
+                    Đã sắp xếp
+                </div>
+            </div>
+
+            <!-- Các thanh biểu diễn -->
+            <div class="bars-container" id="barsContainer">
+
+            </div>
+
+            <!-- Các nút điều khiển -->
+            <div class="button-group">
+                <button id="startBtn" class="btn btn-primary">
+                    ▶ Bắt đầu
+                </button>
+
+                <button id="pauseBtn" class="btn btn-warning">
+                    Ⅱ Tạm dừng
+                </button>
+
+                <button id="resumeBtn" class="btn btn-secondary">
+                    ▶ Tiếp tục
+                </button>
+
+                <button id="resetBtn" class="btn btn-danger">
+                    ↻ Đặt lại
+                </button>
+            </div>
+        </section>
+
+        <!-- Khu vực thống kê -->
+        <section class="statistics">
+
+            <div class="stat-card">
+                <span>Số phép so sánh</span>
+                <strong id="comparisonCount">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Số lần hoán đổi / di chuyển</span>
+                <strong id="swapCount">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Thời gian thực thi</span>
+                <strong id="elapsedTime">0 ms</strong>
+            </div>
+
+        </section>
+
+        <!-- Thông tin thuật toán -->
+        <section class="panel algorithm-info">
+            <h2>Thông tin thuật toán</h2>
+
+            <p>
+                <strong>Thuật toán:</strong>
+                <span id="algorithmName">Bubble Sort</span>
+            </p>
+
+            <p>
+                <strong>Độ phức tạp thời gian:</strong>
+                <span id="complexity">Tốt nhất: O(n) | Trung bình: O(n²) | Xấu nhất: O(n²)</span>
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>DACSN - Mô phỏng trực quan các thuật toán sắp xếp</p>
+    </footer>
+
+    <script src="js/algorithms.js"></script>
+    <script src="js/visualizer.js"></script>
+    <script src="js/controls.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>
